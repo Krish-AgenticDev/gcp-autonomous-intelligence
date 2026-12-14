@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kubernetes Horizontal Pod Autoscaler Reference</title>
+</head>
+<body>
+  <main>
+    <h1>Horizontal Pod Autoscaler (HPA) Architecture</h1>
+    <p>
+      The HorizontalPodAutoscaler controller continuously adjusts the replica count of a
+      Deployment, StatefulSet, or ReplicaSet based on observed CPU utilization, memory
+      consumption, or custom application metrics exported through the Metrics Server.
+    </p>
+    <h2>Control Loop Mechanics</h2>
+    <p>
+      By default, the Kubernetes controller manager evaluates HPA targets every 15 seconds.
+      It computes the desired replica count using the ratio between the current metric value
+      and the configured target value, applying a stabilization window during scale-down to
+      prevent replica thrashing.
+    </p>
+    <h2>Scaling Policies</h2>
+    <p>
+      In autoscaling/v2 manifests, operators can define explicit scaleUp and scaleDown
+      behaviors with percentage or pod-count rate limits alongside stabilizationWindowSeconds.
+    </p>
+  </main>
+</body>
+</html>

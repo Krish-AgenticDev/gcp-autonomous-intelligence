@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-autonomous-intelligence"
+version = "2.0.0"
+description = "GCP Autonomous Intelligence: event-driven cognitive retrieval, cross-encoder reranking, and autonomous synthesis platform on Google Cloud."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "python-multipart>=0.0.9",
+    "requests>=2.32.0",
+    "streamlit>=1.36.0",
+    "google-cloud-storage>=2.17.0",
+    "google-cloud-aiplatform>=1.58.0",
+    "google-cloud-documentai>=2.29.0",
+    "cloud-sql-python-connector>=1.11.0",
+    "qdrant-client>=1.10.0",
+    "flashrank>=0.2.8",
+    "redis>=5.0.7",
+    "redisvl>=0.2.2",
+    "sqlalchemy>=2.0.31",
+    "pg8000>=1.31.2",
+    "psycopg[binary]>=3.2.1",
+    "psycopg-pool>=3.2.2",
+    "langchain>=0.2.6",
+    "langgraph>=0.1.14",
+    "langgraph-checkpoint-postgres>=1.0.2",
+    "langchain-groq>=0.1.6",
+    "langchain-google-vertexai>=1.0.6",
+    "langchain-community>=0.2.6",
+    "unstructured>=0.14.9",
+    "python-docx>=1.1.2",
+    "python-pptx>=0.6.23",
+    "pypdf>=4.2.0",
+    "beautifulsoup4>=4.12.3",
+    "logfire[fastapi,requests]>=0.49.0",
+    "langsmith>=0.1.83",
+    "loguru>=0.7.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

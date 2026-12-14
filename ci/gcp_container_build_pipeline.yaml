@@ -1,0 +1,45 @@
+steps:
+  - id: build-gateway-service
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/autointel-gateway:latest",
+        "-f",
+        "containers/api.Dockerfile",
+        ".",
+      ]
+
+  - id: build-portal-service
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/autointel-portal:latest",
+        "-f",
+        "containers/portal.Dockerfile",
+        ".",
+      ]
+
+  - id: build-ingest-worker
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/autointel-ingest:latest",
+        "-f",
+        "containers/ingest.Dockerfile",
+        ".",
+      ]
+
+substitutions:
+  _REGION: us-central1
+  _REPO_NAME: autointel-images
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/autointel-gateway:latest"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/autointel-portal:latest"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/autointel-ingest:latest"

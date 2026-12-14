@@ -1,0 +1,9 @@
+Parallel Queue-Backed Job Processing in Kubernetes
+
+Overview
+Queue-backed batch processing uses an Indexed or Work Queue Job pattern to distribute independent work items across concurrent worker pods. Each worker pulls tasks from a durable message broker such as Cloud Pub/Sub or Redis until the queue drains.
+
+Operational Guidelines
+1. Configure a completion count or let workers terminate cleanly with exit code 0 once the queue reports empty.
+2. Set backoffLimit and activeDeadlineSeconds to bound retry storms on malformed payloads.
+3. Attach readiness probes only to long-lived consumers; batch workers should emit structured logs and exit deterministically.
